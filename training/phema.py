@@ -93,6 +93,9 @@ class PowerFunctionEMA:
         self.net = net
         self.stds = stds
         self.emas = [copy.deepcopy(net) for _std in stds]
+        # Added eval() mode, prevent EDM2 to self-normalize and change weights at sampling/evaluation.
+        for ema in self.emas:
+            ema.eval()
 
     @torch.no_grad()
     def reset(self):
@@ -133,6 +136,8 @@ class TraditionalEMA:
         self.halflife_Mimg = halflife_Mimg
         self.rampup_ratio = rampup_ratio
         self.ema = copy.deepcopy(net)
+        # Added eval() mode, prevent EDM2 to self-normalize and change weights at sampling/evaluation.
+        self.ema.eval()
 
     @torch.no_grad()
     def reset(self):
